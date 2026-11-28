@@ -54,3 +54,12 @@ test("http add, toggle, delete", async () => {
     await rm(dir, { recursive: true, force: true });
   }
 });
+
+test("add preserves inner whitespace", () => {
+  assert.equal(addTodo([], "a  b", "x")[0].title, "a  b");
+});
+
+test("add rejects null and undefined titles", () => {
+  assert.throws(() => addTodo([], null, "x"), { code: "BAD_TITLE" });
+  assert.throws(() => addTodo([], undefined, "x"), { code: "BAD_TITLE" });
+});
